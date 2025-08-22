@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funeral Arrangement Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Funeral Arrangement Form</h1>
+            <p>Please complete all sections to help us serve your family with dignity and care</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="arrangementForm">
+                <!-- Basic Information Section -->
+                <div class="section">
+                    <h2>Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name_for_obit">Name for Obituary</label>
+                            <input type="text" id="name_for_obit" name="name_for_obit" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="full_name">Full Legal Name</label>
+                            <input type="text" id="full_name" name="full_name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sex</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="male" name="sex" value="male" required>
+                                    <label for="male">Male</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="female" name="sex" value="female" required>
+                                    <label for="female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="social_security">Social Security Number</label>
+                            <input type="text" id="social_security" name="social_security" placeholder="XXX-XX-XXXX">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Death Information Section -->
+                <div class="section">
+                    <h2>Death Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date_of_death">Date of Death</label>
+                            <input type="date" id="date_of_death" name="date_of_death" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time_of_death">Time of Death</label>
+                            <input type="time" id="time_of_death" name="time_of_death">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age at Death</label>
+                            <input type="number" id="age" name="age" min="0" max="150">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Place of Death</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" id="hospital" name="place_of_death" value="hospital">
+                                    <label for="hospital">Hospital</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="nursing_home" name="place_of_death" value="nursing_home">
+                                    <label for="nursing_home">Nursing Home</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="private_residence" name="place_of_death" value="private_residence">
+                                    <label for="private_residence">Private Residence</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="hospice" name="place_of_death" value="hospice">
+                                    <label for="hospice">Hospice</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="facility_name">Name of Facility (if applicable)</label>
+                            <input type="text" id="facility_name" name="facility_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="county_of_death">County of Death</label>
+                            <input type="text" id="county_of_death" name="county_of_death">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Details Section -->
+                <div class="section">
+                    <h2>Personal Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input type="date" id="date_of_birth" name="date_of_birth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="place_of_birth">Place of Birth</label>
+                            <input type="text" id="place_of_birth" name="place_of_birth" placeholder="City, State/Country">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Marital Status</label>
+                            <select name="marital_status" required>
+                                <option value="">Select Status</option>
+                                <option value="never_married">Never Married</option>
+                                <option value="married">Married</option>
+                                <option value="widowed">Widowed</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="separated">Separated</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="surviving_spouse">Surviving Spouse Name</label>
+                            <input type="text" id="surviving_spouse" name="surviving_spouse">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Education Level</label>
+                            <select name="education">
+                                <option value="">Select Education Level</option>
+                                <option value="8th_grade">8th Grade or Less</option>
+                                <option value="9th_12th_no_diploma">9th-12th Grade, No Diploma</option>
+                                <option value="high_school">High School Graduate or GED</option>
+                                <option value="some_college">Some College Credit, No Degree</option>
+                                <option value="associates">Associate's Degree</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="doctorate">Doctorate/Professional Degree</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="school_name">Name of School/College</label>
+                            <input type="text" id="school_name" name="school_name">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Military Service Section -->
+                <div class="section">
+                    <h2>Military Service</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Served in U.S. Armed Forces?</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="military_yes" name="military_service" value="yes">
+                                    <label for="military_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="military_no" name="military_service" value="no">
+                                    <label for="military_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="war_name">Name of War/Conflict</label>
+                            <input type="text" id="war_name" name="war_name" placeholder="e.g., Vietnam War, Korean War">
+                        </div>
+                        <div class="form-group">
+                            <label for="service_years">Years of Service</label>
+                            <input type="text" id="service_years" name="service_years" placeholder="e.g., 1965-1970">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employment Section -->
+                <div class="section">
+                    <h2>Employment Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="occupation">Usual Occupation</label>
+                            <input type="text" id="occupation" name="occupation">
+                        </div>
+                        <div class="form-group">
+                            <label for="business_type">Kind of Business/Industry</label>
+                            <input type="text" id="business_type" name="business_type">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company_name">Name and Location of Company</label>
+                            <input type="text" id="company_name" name="company_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="employment_length">Length of Employment</label>
+                            <input type="text" id="employment_length" name="employment_length" placeholder="e.g., 25 years">
+                        </div>
+                        <div class="form-group">
+                            <label for="retirement_year">Year of Retirement</label>
+                            <input type="number" id="retirement_year" name="retirement_year" min="1900" max="2024">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Information Section -->
+                <div class="section">
+                    <h2>Family Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="father_name">Father's Name</label>
+                            <input type="text" id="father_name" name="father_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="mother_maiden_name">Mother's Maiden Name</label>
+                            <input type="text" id="mother_maiden_name" name="mother_maiden_name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="predeceased">Predeceased By</label>
+                        <textarea id="predeceased" name="predeceased" rows="3" placeholder="List family members who predeceased the decedent"></textarea>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="section">
+                    <h2>Contact Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="informant_name">Informant Name</label>
+                            <input type="text" id="informant_name" name="informant_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="informant_phone">Phone Number</label>
+                            <input type="tel" id="informant_phone" name="informant_phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="informant_email">Email Address</label>
+                            <input type="email" id="informant_email" name="informant_email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mailing_address">Mailing Address</label>
+                        <textarea id="mailing_address" name="mailing_address" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Service Details Section -->
+                <div class="section">
+                    <h2>Service Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Service Type</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="burial" name="service_type" value="burial">
+                                    <label for="burial">Burial</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="cremation" name="service_type" value="cremation">
+                                    <label for="cremation">Cremation</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="removal" name="service_type" value="removal">
+                                    <label for="removal">Removal</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service_location">Location of Service</label>
+                            <input type="text" id="service_location" name="service_location">
+                        </div>
+                        <div class="form-group">
+                            <label for="service_date">Service Date</label>
+                            <input type="date" id="service_date" name="service_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="service_time">Service Time</label>
+                            <input type="time" id="service_time" name="service_time">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clergy_name">Clergy Name</label>
+                            <input type="text" id="clergy_name" name="clergy_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="clergy_phone">Clergy Phone</label>
+                            <input type="tel" id="clergy_phone" name="clergy_phone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="calling_hours">Calling Hours</label>
+                        <input type="text" id="calling_hours" name="calling_hours" placeholder="e.g., Monday 2-4 PM, 7-9 PM">
+                    </div>
+                </div>
+
+                <!-- Cemetery Information Section -->
+                <div class="section">
+                    <h2>Cemetery Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cemetery_name">Cemetery Name</label>
+                            <input type="text" id="cemetery_name" name="cemetery_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="cemetery_location">Cemetery Location</label>
+                            <input type="text" id="cemetery_location" name="cemetery_location">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lot_number">Lot Number</label>
+                            <input type="text" id="lot_number" name="lot_number">
+                        </div>
+                        <div class="form-group">
+                            <label for="grave_number">Grave Number</label>
+                            <input type="text" id="grave_number" name="grave_number">
+                        </div>
+                        <div class="form-group">
+                            <label for="section">Section</label>
+                            <input type="text" id="section" name="section">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Services Section -->
+                <div class="section">
+                    <h2>Additional Services</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Obituary Photo</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="obit_photo_yes" name="obit_photo" value="yes">
+                                    <label for="obit_photo_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="obit_photo_no" name="obit_photo" value="no">
+                                    <label for="obit_photo_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Memorial Cards</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="prayer_cards" name="additional_services" value="prayer_cards">
+                                    <label for="prayer_cards">Prayer Cards</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="acknowledgment_cards" name="additional_services" value="acknowledgment_cards">
+                                    <label for="acknowledgment_cards">Acknowledgment Cards</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="video_tribute" name="additional_services" value="video_tribute">
+                                    <label for="video_tribute">Video Tribute</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="poster_board" name="additional_services" value="poster_board">
+                                    <label for="poster_board">Poster Board</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contributions">Memorial Contributions</label>
+                        <textarea id="contributions" name="contributions" rows="3" placeholder="In lieu of flowers, donations may be made to..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="organizations">Organizations/Memberships</label>
+                        <textarea id="organizations" name="organizations" rows="3" placeholder="List clubs, organizations, or memberships"></textarea>
+                    </div>
+                </div>
+
+                <!-- Photo Upload Section -->
+                <div class="section">
+                    <h2>Photo Upload</h2>
+                    <div class="form-group">
+                        <div class="photo-upload" onclick="document.getElementById('photo_upload').click();">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Click to Upload Photo</h3>
+                            <p>Drag and drop or click to select obituary photo</p>
+                            <input type="file" id="photo_upload" name="photo" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Arrangement Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form handling
+        document.getElementById('arrangementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Submit data
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Form submitted successfully!');
+                console.log('Success:', data);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('There was an error submitting the form. Please try again.');
+            });
+        });
+
+        // Photo upload preview
+        document.getElementById('photo_upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const photoUpload = document.querySelector('.photo-upload');
+                photoUpload.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                    <h3>Photo Selected</h3>
+                    <p>${file.name}</p>
+                `;
+            }
+        });
+
+        // Dynamic form interactions
+        const militaryRadios = document.querySelectorAll('input[name="military_service"]');
+        militaryRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                const warField = document.getElementById('war_name').closest('.form-group');
+                const yearsField = document.getElementById('service_years').closest('.form-group');
+                
+                if (this.value === 'no') {
+                    warField.style.display = 'none';
+                    yearsField.style.display = 'none';
+                    document.getElementById('war_name').required = false;
+                    document.getElementById('service_years').required = false;
+                } else {
+                    warField.style.display = 'block';
+                    yearsField.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
