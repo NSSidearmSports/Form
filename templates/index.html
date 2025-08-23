@@ -3,19 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Funeral Arrangement Form</title>
+    <title>Form Submission</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Funeral Arrangement Form</h1>
-            <p>Please complete all sections to help us serve your family with dignity and care</p>
+            <div class="header-content">
+                <div class="brand-section">
+                    <img src=/static/img/logowhitetext-240w.webp alt="Company Logo" class="brand-logo">
+                </div>
+                <div class="header-text">
+                    <h1>Arrangement Form</h1>
+                    <p class="header-subtitle">Complete Memorial Service Planning</p>
+                    <div class="header-divider"></div>
+                    <p class="header-description">Please provide the following information to help us create a meaningful tribute</p>
+                </div>
+            </div>
         </div>
         
         <div class="form-container">
-            <form id="arrangementForm">
+            <form id="arrangementForm" enctype="multipart/form-data">
                 <!-- Basic Information Section -->
                 <div class="section">
                     <h2>Basic Information</h2>
@@ -45,8 +54,12 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="social_security">Social Security Number</label>
-                            <input type="text" id="social_security" name="social_security" placeholder="XXX-XX-XXXX">
+                            <div class="memorial-quote">
+                                <div class="quote-text">
+                                    Death is not the opposite of life, but a part of it.
+                                </div>
+                                <div class="quote-author">— Haruki Murakami</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -64,28 +77,67 @@
                             <input type="time" id="time_of_death" name="time_of_death">
                         </div>
                         <div class="form-group">
-                            <label for="age">Age at Death</label>
+                            <label for="medical_record_no">Medical Record Number</label>
+                            <input type="text" id="medical_record_no" name="medical_record_no">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age at Death (Years)</label>
                             <input type="number" id="age" name="age" min="0" max="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="age_months">If Under 1 Year (Months)</label>
+                            <input type="number" id="age_months" name="age_months" min="0" max="11" placeholder="0-11">
+                        </div>
+                        <div class="form-group">
+                            <label for="age_days">If Under 1 Year (Days)</label>
+                            <input type="number" id="age_days" name="age_days" min="0" max="30" placeholder="0-30">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age_hours">If Under 1 Day (Hours)</label>
+                            <input type="number" id="age_hours" name="age_hours" min="0" max="23" placeholder="0-23">
+                        </div>
+                        <div class="form-group">
+                            <label for="age_minutes">If Under 1 Day (Minutes)</label>
+                            <input type="number" id="age_minutes" name="age_minutes" min="0" max="59" placeholder="0-59">
+                        </div>
+                        <div class="form-group">
+                            <label>Transferred From Another Institution?</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="transferred_no" name="transferred" value="no">
+                                    <label for="transferred_no">No</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="transferred_yes" name="transferred" value="yes">
+                                    <label for="transferred_yes">Yes</label>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     
                     <div class="form-row">
                         <div class="form-group">
                             <label>Place of Death</label>
-                            <div class="checkbox-group">
-                                <div class="checkbox-item">
+                            <div class="radio-group">
+                                <div class="radio-item">
                                     <input type="radio" id="hospital" name="place_of_death" value="hospital">
                                     <label for="hospital">Hospital</label>
                                 </div>
-                                <div class="checkbox-item">
+                                <div class="radio-item">
                                     <input type="radio" id="nursing_home" name="place_of_death" value="nursing_home">
                                     <label for="nursing_home">Nursing Home</label>
                                 </div>
-                                <div class="checkbox-item">
+                                <div class="radio-item">
                                     <input type="radio" id="private_residence" name="place_of_death" value="private_residence">
                                     <label for="private_residence">Private Residence</label>
                                 </div>
-                                <div class="checkbox-item">
+                                <div class="radio-item">
                                     <input type="radio" id="hospice" name="place_of_death" value="hospice">
                                     <label for="hospice">Hospice</label>
                                 </div>
@@ -117,6 +169,118 @@
                             <label for="place_of_birth">Place of Birth</label>
                             <input type="text" id="place_of_birth" name="place_of_birth" placeholder="City, State/Country">
                         </div>
+                        <div class="form-group">
+                            <label for="hospital_of_birth">Hospital of Birth (if under 1 year)</label>
+                            <input type="text" id="hospital_of_birth" name="hospital_of_birth">
+                        </div>
+                    </div>
+                    
+                    <!-- Hispanic Origin Section -->
+                    <div class="form-group">
+                        <label>Hispanic Origin</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="not_hispanic" name="hispanic_origin" value="not_hispanic">
+                                <label for="not_hispanic">No, not Spanish/Hispanic/Latino</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mexican" name="hispanic_origin" value="mexican">
+                                <label for="mexican">Yes, Mexican, Mexican American, Chicano</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="puerto_rican" name="hispanic_origin" value="puerto_rican">
+                                <label for="puerto_rican">Yes, Puerto Rican</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cuban" name="hispanic_origin" value="cuban">
+                                <label for="cuban">Yes, Cuban</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other_hispanic" name="hispanic_origin" value="other_hispanic">
+                                <label for="other_hispanic">Yes, Other Spanish/Hispanic/Latino</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="other_hispanic_specify" name="other_hispanic_specify" placeholder="Specify other Hispanic origin" style="margin-top: 10px;">
+                        </div>
+                    </div>
+                    
+                    <!-- Race Section -->
+                    <div class="form-group">
+                        <label>Race (Check one or more)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="white" name="race" value="white">
+                                <label for="white">White Caucasian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="black" name="race" value="black">
+                                <label for="black">Black or African American</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="asian_indian" name="race" value="asian_indian">
+                                <label for="asian_indian">Asian Indian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="chinese" name="race" value="chinese">
+                                <label for="chinese">Chinese</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="filipino" name="race" value="filipino">
+                                <label for="filipino">Filipino</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="japanese" name="race" value="japanese">
+                                <label for="japanese">Japanese</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="korean" name="race" value="korean">
+                                <label for="korean">Korean</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="vietnamese" name="race" value="vietnamese">
+                                <label for="vietnamese">Vietnamese</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="native_hawaiian" name="race" value="native_hawaiian">
+                                <label for="native_hawaiian">Native Hawaiian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="guamanian" name="race" value="guamanian">
+                                <label for="guamanian">Guamanian or Chamorro</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="samoan" name="race" value="samoan">
+                                <label for="samoan">Samoan</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="american_indian" name="race" value="american_indian">
+                                <label for="american_indian">American Indian or Alaska Native</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other_asian" name="race" value="other_asian">
+                                <label for="other_asian">Other Asian</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other_pacific_islander" name="race" value="other_pacific_islander">
+                                <label for="other_pacific_islander">Other Pacific Islander</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other_race" name="race" value="other_race">
+                                <label for="other_race">Other</label>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top: 10px;">
+                            <div class="form-group">
+                                <input type="text" id="american_indian_specify" name="american_indian_specify" placeholder="Specify American Indian/Alaska Native tribe">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="other_asian_specify" name="other_asian_specify" placeholder="Specify other Asian origin">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="other_race_specify" name="other_race_specify" placeholder="Specify other race">
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="form-row">
@@ -133,7 +297,18 @@
                         </div>
                         <div class="form-group">
                             <label for="surviving_spouse">Surviving Spouse Name</label>
-                            <input type="text" id="surviving_spouse" name="surviving_spouse">
+                            <input type="text" id="surviving_spouse" name="surviving_spouse" placeholder="Enter maiden name if wife">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="spouse_dob">Surviving Spouse Date of Birth</label>
+                            <input type="date" id="spouse_dob" name="spouse_dob">
+                        </div>
+                        <div class="form-group">
+                            <label for="spouse_ssn">Surviving Spouse Social Security Number</label>
+                            <input type="text" id="spouse_ssn" name="spouse_ssn" placeholder="XXX-XX-XXXX">
                         </div>
                     </div>
                     
@@ -155,6 +330,88 @@
                         <div class="form-group">
                             <label for="school_name">Name of School/College</label>
                             <input type="text" id="school_name" name="school_name">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Residence Information Section -->
+                <div class="section">
+                    <h2>Residence Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="residence_street">Street Address</label>
+                            <input type="text" id="residence_street" name="residence_street">
+                        </div>
+                        <div class="form-group">
+                            <label>Locality Type</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="locality_city" name="locality_type" value="city">
+                                    <label for="locality_city">City</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="locality_village" name="locality_type" value="village">
+                                    <label for="locality_village">Village</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="locality_town" name="locality_type" value="town">
+                                    <label for="locality_town">Town</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="locality_name">City/Village/Town Name</label>
+                            <input type="text" id="locality_name" name="locality_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="residence_county">County</label>
+                            <input type="text" id="residence_county" name="residence_county">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip_code">ZIP Code</label>
+                            <input type="text" id="zip_code" name="zip_code" placeholder="#####">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state_country">State or Country (if not USA)</label>
+                            <input type="text" id="state_country" name="state_country">
+                        </div>
+                        <div class="form-group">
+                            <label>If City/Village, is residence within city/village limits?</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="within_limits_yes" name="within_limits" value="yes">
+                                    <label for="within_limits_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="within_limits_no" name="within_limits" value="no">
+                                    <label for="within_limits_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specify_town">If No, Specify Town</label>
+                        <input type="text" id="specify_town" name="specify_town">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address_in_newspaper">Include Street Address in Newspaper?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="address_newspaper_yes" name="address_in_newspaper" value="yes">
+                                <label for="address_newspaper_yes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="address_newspaper_no" name="address_in_newspaper" value="no">
+                                <label for="address_newspaper_no">No</label>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -266,7 +523,7 @@
                     <h2>Service Details</h2>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Service Type</label>
+                            <label>Service/Disposition Type</label>
                             <div class="radio-group">
                                 <div class="radio-item">
                                     <input type="radio" id="burial" name="service_type" value="burial">
@@ -280,7 +537,30 @@
                                     <input type="radio" id="removal" name="service_type" value="removal">
                                     <label for="removal">Removal</label>
                                 </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="hold" name="service_type" value="hold">
+                                    <label for="hold">Hold</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="anatomical_gift" name="service_type" value="anatomical_gift">
+                                    <label for="anatomical_gift">Anatomical Gift</label>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="burial_date">Date of Burial/Cremation/Disposition</label>
+                            <input type="date" id="burial_date" name="burial_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="place_of_disposition">Place of Burial, Cremation, Removal or Other Disposition</label>
+                            <input type="text" id="place_of_disposition" name="place_of_disposition">
+                        </div>
+                        <div class="form-group">
+                            <label for="disposition_location">Location (City or town and state)</label>
+                            <input type="text" id="disposition_location" name="disposition_location">
                         </div>
                     </div>
                     
@@ -344,11 +624,46 @@
                             <input type="text" id="section" name="section">
                         </div>
                     </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date</label>
+                            <input type="date" id="purchase_date" name="purchase_date">
+                        </div>
+                        <div class="form-group">
+                            <label>Stone</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="stone_yes" name="stone" value="yes">
+                                    <label for="stone_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="stone_no" name="stone" value="no">
+                                    <label for="stone_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Temporary Marker</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="temp_marker_yes" name="temp_marker" value="yes">
+                                    <label for="temp_marker_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="temp_marker_no" name="temp_marker" value="no">
+                                    <label for="temp_marker_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Additional Services Section -->
+                <!-- Memorial Services Section -->
                 <div class="section">
-                    <h2>Additional Services</h2>
+                    <h2>Memorial Services</h2>
+                    
+                    <!-- Obituary and Photo Options -->
                     <div class="form-row">
                         <div class="form-group">
                             <label>Obituary Photo</label>
@@ -363,32 +678,260 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="form-row">
                         <div class="form-group">
-                            <label>Memorial Cards</label>
-                            <div class="checkbox-group">
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="prayer_cards" name="additional_services" value="prayer_cards">
-                                    <label for="prayer_cards">Prayer Cards</label>
+                            <label>Enlarged Photo</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="enlarged_photo_yes" name="enlarged_photo" value="yes">
+                                    <label for="enlarged_photo_yes">Yes</label>
                                 </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="acknowledgment_cards" name="additional_services" value="acknowledgment_cards">
-                                    <label for="acknowledgment_cards">Acknowledgment Cards</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="video_tribute" name="additional_services" value="video_tribute">
-                                    <label for="video_tribute">Video Tribute</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="poster_board" name="additional_services" value="poster_board">
-                                    <label for="poster_board">Poster Board</label>
+                                <div class="radio-item">
+                                    <input type="radio" id="enlarged_photo_no" name="enlarged_photo" value="no">
+                                    <label for="enlarged_photo_no">No</label>
                                 </div>
                             </div>
                         </div>
                     </div>
                     
+                    <!-- Out of Town Notices -->
+                    <div class="form-group">
+                        <label for="out_of_town_notices">Out-of-Town Notices</label>
+                        <textarea id="out_of_town_notices" name="out_of_town_notices" rows="2" placeholder="List newspapers for out-of-town notices"></textarea>
+                    </div>
+                    
+                    <!-- Memorial Cards Section -->
+                    <div class="form-group memorial-cards-section">
+                        <label>Memorial Cards</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="prayer_cards" name="memorial_cards" value="prayer_cards">
+                                <label for="prayer_cards">Prayer Cards</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="acknowledgment_cards" name="memorial_cards" value="acknowledgment_cards">
+                                <label for="acknowledgment_cards">Acknowledgment Cards</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row card-type-section">
+                        <div class="form-group">
+                            <label for="card_type">Type of Card</label>
+                            <input type="text" id="card_type" name="card_type" placeholder="Specify card type">
+                        </div>
+                        <div class="form-group">
+                            <label for="card_quantity">Quantity</label>
+                            <input type="number" id="card_quantity" name="card_quantity" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="card_prayer">Prayer</label>
+                            <input type="text" id="card_prayer" name="card_prayer" placeholder="Specify prayer">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group card-name-reading-section">
+                        <label for="card_name_reading">How name is to read on cards</label>
+                        <input type="text" id="card_name_reading" name="card_name_reading">
+                    </div>
+                    
+                    <!-- Prayer Card Details -->
+                    <div class="form-group prayer-card-details-section">
+                        <label>Prayer Card Details</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="prayer_card_photo" name="prayer_card_options" value="photo">
+                                <label for="prayer_card_photo">Photo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="prayer_card_clip_art" name="prayer_card_options" value="clip_art">
+                                <label for="prayer_card_clip_art">Clip Art</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="prayer_card_green" name="prayer_card_options" value="green">
+                                <label for="prayer_card_green">Green</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Register Book -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Register Book</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="register_book_yes" name="register_book" value="yes">
+                                    <label for="register_book_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="register_book_no" name="register_book" value="no">
+                                    <label for="register_book_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="acknowledgment_boxes">Acknowledgment Cards - # of Boxes</label>
+                            <input type="number" id="acknowledgment_boxes" name="acknowledgment_boxes" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Permission and Cross Options -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Permission to fingerprint</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="fingerprint_yes" name="fingerprint_permission" value="yes">
+                                    <label for="fingerprint_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="fingerprint_no" name="fingerprint_permission" value="no">
+                                    <label for="fingerprint_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group cross-options-section">
+                        <label>Cross Options</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="no_cross" name="cross_options" value="no_cross">
+                                <label for="no_cross">No Cross</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cross" name="cross_options" value="cross">
+                                <label for="cross">Cross</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="crucifix" name="cross_options" value="crucifix">
+                                <label for="crucifix">Crucifix</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="three_bar_cross" name="cross_options" value="three_bar_cross">
+                                <label for="three_bar_cross">3-bar cross</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="family_cross" name="cross_options" value="family_brings_home">
+                                <label for="family_cross">Family will bring from home</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Tribute and Additional Services -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Video Tribute</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="video_tribute_yes" name="video_tribute" value="yes">
+                                    <label for="video_tribute_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="video_tribute_no" name="video_tribute" value="no">
+                                    <label for="video_tribute_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Poster Board</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="poster_board_yes" name="poster_board" value="yes">
+                                    <label for="poster_board_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="poster_board_no" name="poster_board" value="no">
+                                    <label for="poster_board_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="poster_board_quantity">How many Poster Boards</label>
+                            <input type="number" id="poster_board_quantity" name="poster_board_quantity" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Pall Bearer Gloves -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pall Bearer Gloves</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="pall_bearer_gloves_yes" name="pall_bearer_gloves" value="yes">
+                                    <label for="pall_bearer_gloves_yes">Yes</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="pall_bearer_gloves_no" name="pall_bearer_gloves" value="no">
+                                    <label for="pall_bearer_gloves_no">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Memorial Grouping Information -->
+                    <div class="form-group memorial-grouping-section">
+                        <label>Memorial Grouping</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="after_the_rain" name="memorial_grouping" value="after_the_rain">
+                                <label for="after_the_rain">After the Rain</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="honor_and_glory" name="memorial_grouping" value="honor_and_glory">
+                                <label for="honor_and_glory">Honor and Glory</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="northern_cardinal" name="memorial_grouping" value="northern_cardinal">
+                                <label for="northern_cardinal">Northern Cardinal</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="blue_precious_memories" name="memorial_grouping" value="blue_precious_memories">
+                                <label for="blue_precious_memories">Blue Precious Memories</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="treasured_seasons" name="memorial_grouping" value="treasured_seasons">
+                                <label for="treasured_seasons">Treasured Seasons</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memorial_grouping_quantity">Memorial Grouping - How Many</label>
+                            <input type="number" id="memorial_grouping_quantity" name="memorial_grouping_quantity" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="ack_cards_boxes">Acknowledgement Cards: # of Boxes</label>
+                            <input type="number" id="ack_cards_boxes" name="ack_cards_boxes" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="ack_cards_inside">Inside</label>
+                            <input type="text" id="ack_cards_inside" name="ack_cards_inside" placeholder="Inside message">
+                        </div>
+                    </div>
+                    
+                    <!-- Room Type -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Room</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="oak_room" name="room_type" value="oak">
+                                    <label for="oak_room">Oak</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="paneled_room" name="room_type" value="paneled">
+                                    <label for="paneled_room">Paneled</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrangements_by">Arrangements by</label>
+                            <input type="text" id="arrangements_by" name="arrangements_by">
+                        </div>
+                    </div>
+                    
+                    <!-- Text Areas for Additional Information -->
                     <div class="form-group">
                         <label for="contributions">Memorial Contributions</label>
                         <textarea id="contributions" name="contributions" rows="3" placeholder="In lieu of flowers, donations may be made to..."></textarea>
@@ -397,6 +940,11 @@
                     <div class="form-group">
                         <label for="organizations">Organizations/Memberships</label>
                         <textarea id="organizations" name="organizations" rows="3" placeholder="List clubs, organizations, or memberships"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="family_phone_nos">Family Phone Numbers</label>
+                        <textarea id="family_phone_nos" name="family_phone_nos" rows="2" placeholder="List family contact phone numbers"></textarea>
                     </div>
                 </div>
 
@@ -413,51 +961,158 @@
                     </div>
                 </div>
 
+                <!-- Professional Submit Section -->
                 <div class="submit-section">
-                    <button type="submit" class="btn-submit">
-                        <i class="fas fa-paper-plane"></i> Submit Arrangement Form
-                    </button>
+                    <div class="submit-container">
+                        <div class="submit-header">
+                            <div class="submit-icon-wrapper">
+                                <i class="fas fa-heart submit-heart"></i>
+                                <div class="icon-pulse"></div>
+                            </div>
+                            <h2 class="submit-title">Complete Your Arrangement</h2>
+                            <p class="submit-description">Your information will be reviewed with care and compassion</p>
+                        </div>
+                        
+                        <div class="submit-features">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure & Confidential</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-clock"></i>
+                                <span>24 Hour Response</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-hands-helping"></i>
+                                <span>Compassionate Care</span>
+                            </div>
+                        </div>
+                        
+                        <div class="submit-button-wrapper">
+                            <button type="submit" class="btn-submit">
+                                <span class="btn-content">
+                                    <i class="fas fa-paper-plane btn-icon"></i>
+                                    <span class="btn-text">Submit Arrangement Form</span>
+                                </span>
+                                <div class="btn-shimmer"></div>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            
+                            <div class="submit-loading" style="display: none;">
+                                <div class="loading-spinner"></div>
+                                <p class="loading-text">Submitting your arrangement...</p>
+                            </div>
+                            
+                            <div class="submit-success" style="display: none;">
+                                <div class="success-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3>Form Submitted Successfully</h3>
+                                <p>We have received your arrangement details and will contact you shortly.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="submit-footer">
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>Questions? Call us anytime</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>info@funeralhome.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
+        // Debug: Check if elements exist when page loads
+        console.log('Page loaded, checking elements:');
+        console.log('Form element:', document.getElementById('arrangementForm'));
+        console.log('Photo input element:', document.getElementById('photo_upload'));
+        
         // Form handling
         document.getElementById('arrangementForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Collect form data
-            const formData = new FormData(this);
-            const data = {};
+            console.log('=== FORM SUBMISSION START ===');
             
+            // Collect form data FIRST, before any DOM manipulation
+            console.log('Step 1: Checking elements before FormData creation');
+            const photoInputBefore = document.getElementById('photo_upload');
+            console.log('Photo input before FormData:', photoInputBefore);
+            
+            const formData = new FormData(this);
+            console.log('Step 2: FormData created');
+            
+            const photoInputAfter = document.getElementById('photo_upload');
+            console.log('Photo input after FormData:', photoInputAfter);
+            
+            // Show loading state AFTER FormData collection
+            const submitButton = document.querySelector('.btn-submit');
+            const loadingDiv = document.querySelector('.submit-loading');
+            const successDiv = document.querySelector('.submit-success');
+            
+            submitButton.style.display = 'none';
+            loadingDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            
+            // Debug: Check if photo is in FormData
+            console.log('FormData contents:');
+            let photoFound = false;
             for (let [key, value] of formData.entries()) {
-                if (data[key]) {
-                    if (Array.isArray(data[key])) {
-                        data[key].push(value);
-                    } else {
-                        data[key] = [data[key], value];
-                    }
+                if (key === 'photo') {
+                    console.log(`${key}:`, value.name || 'No file selected');
+                    photoFound = true;
+                }
+            }
+            if (!photoFound) {
+                console.log('No photo field found in FormData');
+                // Try different ways to find the file input
+                console.log('Trying to find file input...');
+                const fileInput1 = document.getElementById('photo_upload');
+                const fileInput2 = document.querySelector('input[name="photo"]');
+                const fileInput3 = document.querySelector('input[type="file"]');
+                
+                console.log('By ID:', fileInput1);
+                console.log('By name:', fileInput2);
+                console.log('By type:', fileInput3);
+                
+                const workingInput = fileInput1 || fileInput2 || fileInput3;
+                if (workingInput) {
+                    console.log('Found working input:', workingInput);
+                    console.log('Files:', workingInput.files);
+                    console.log('Files length:', workingInput.files.length);
                 } else {
-                    data[key] = value;
+                    console.log('ERROR: No file input found by any method!');
                 }
             }
             
             // Submit data
             fetch('/submit', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data)
+                body: formData  // Send as multipart/form-data
             })
             .then(response => response.json())
             .then(data => {
-                alert('Form submitted successfully!');
+                loadingDiv.style.display = 'none';
+                if (data.status === 'success') {
+                    successDiv.style.display = 'block';
+                } else {
+                    submitButton.style.display = 'block';
+                    alert('Form submission failed. Please try again.');
+                }
                 console.log('Success:', data);
             })
             .catch((error) => {
                 console.error('Error:', error);
+                loadingDiv.style.display = 'none';
+                submitButton.style.display = 'block';
                 alert('There was an error submitting the form. Please try again.');
             });
         });
@@ -465,13 +1120,28 @@
         // Photo upload preview
         document.getElementById('photo_upload').addEventListener('change', function(e) {
             const file = e.target.files[0];
+            console.log('Photo selected:', file ? file.name : 'No file');
             if (file) {
                 const photoUpload = document.querySelector('.photo-upload');
+                const fileInput = e.target; // Preserve the original file input
+                
+                // Remove the old content but keep the file input
+                photoUpload.innerHTML = '';
+                
+                // Add the new visual content
                 photoUpload.innerHTML = `
                     <i class="fas fa-check-circle" style="color: #28a745;"></i>
                     <h3>Photo Selected</h3>
                     <p>${file.name}</p>
                 `;
+                
+                // Re-append the original file input (with files still selected)
+                photoUpload.appendChild(fileInput);
+                
+                // Re-add the click handler to the updated div
+                photoUpload.onclick = function() {
+                    fileInput.click();
+                };
             }
         });
 
